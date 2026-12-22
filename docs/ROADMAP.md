@@ -4,15 +4,16 @@ The one list of what is left until the app is complete: the owner's part first, 
 Claude's, each in order. How the app works is in `specs/`; an item here that changes
 behaviour updates the spec it touches. A new session reads `AGENTS.md`, then this.
 
-Updated 23 Nov 2026.
+Updated 22 Dec 2026.
 
 ## Where it stands
 
 - **App:** 3.0.0, finished for the public beta. `main` builds and its tests pass.
 - **Owner's phone:** build 2026112401, with everything under "Check on the phone".
-- **TestFlight:** build 2026112305 (23 Nov) is uploaded, one behind the phone's, and
-  every older build is expired. Not yet submitted for Beta App Review. Link:
-  https://testflight.apple.com/join/dejcRSgp
+- **TestFlight:** build 2026122201 (22 Dec: one app icon) is uploaded and open to the
+  internal group Core. It is in the external group Playtest, which has no public link,
+  but not yet submitted for Beta App Review: Apple answers "try again later". Public
+  Beta link: https://testflight.apple.com/join/dejcRSgp
 - **Backend:** live through migration 0028. Workers match the repository.
 - **Resorts:** all 161 in the catalog are published with pipeline 1.5.0 (23 Nov),
   22 of them with live lift status. Snowmass, Rusutsu, Boston Mills & Brandywine,
@@ -29,7 +30,7 @@ which stays off GitHub.
 
 ### To open the beta
 
-- [ ] Add build 2026112305 to the Public Beta group.
+- [ ] Add build 2026122201 to the Public Beta group.
 - [ ] App Store Connect → Business → Agreements: accept anything pending. The review
       submission fails with "try again later" until then.
 - [ ] Submit the build for Beta App Review (TestFlight → Public Beta → the build →
