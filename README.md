@@ -13,7 +13,7 @@
 [![iOS 26](https://img.shields.io/badge/iOS-26-black?logo=apple)](#get-it)
 [![TestFlight beta coming soon](https://img.shields.io/badge/TestFlight-beta%20coming%20soon-0d96f6?logo=apple)](#get-it)
 [![150+ Epic and Ikon resorts](https://img.shields.io/badge/Resorts-150%2B%20Epic%20%26%20Ikon-e5484d)](#find-your-crew)
-[![License: MIT](https://img.shields.io/badge/License-MIT-555)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-555)](LICENSE)
 
 [Website](https://zlichtman.com/open-source#powdermeet)
 
@@ -85,4 +85,4 @@ SwiftUI and Swift 6. Maps by [Mapbox](https://www.mapbox.com), with resort data 
 
 ## License
 
-[MIT](LICENSE)
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE)
