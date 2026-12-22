@@ -242,8 +242,8 @@ private struct AppearanceSettings: View {
     private var theme: ThemeManager { ThemeManager.shared }
 
     var body: some View {
-        // The four choices as tiles, two by two: Theme beside the map look it
-        // colours (Holographic takes the accent), then the icon and units.
+        // The three choices as tiles, two to a row: Theme beside the map look it
+        // colours (Holographic takes the accent), then units.
         // The skis' glow lives in the ski picker.
         PanelTileGrid(columns: 2) {
             PanelTile(icon: "paintpalette.fill", title: "Theme", value: theme.displayName) {
@@ -254,14 +254,10 @@ private struct AppearanceSettings: View {
                 model.openFloating(.mapLookPicker)
             }
             .spinOut(2)
-            PanelTile(icon: "app.badge.fill", title: "Icon", value: theme.selectedIcon.title) {
-                model.openFloating(.iconPicker)
-            }
-            .spinOut(3)
             PanelTile(icon: "ruler.fill", title: "Units", value: theme.units.label) {
                 model.pushPanel(.units)
             }
-            .spinOut(4)
+            .spinOut(3)
         }
     }
 }

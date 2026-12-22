@@ -53,7 +53,6 @@ nonisolated enum DebugLaunch {
         switch string("openSheet")?.lowercased() {
         case "resorts", "resortpicker": .resortPicker
         case "themes": .themePicker
-        case "icons": .iconPicker
         case "looks": .mapLookPicker
         case "skis": .skiPicker
         case "badges": .badgePicker

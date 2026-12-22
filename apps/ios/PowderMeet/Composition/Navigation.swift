@@ -27,7 +27,7 @@ nonisolated enum ProfilePage: String, Sendable, Hashable, CaseIterable {
 
 /// A pick-one list floating over the map (`FloatingPicker`).
 nonisolated enum MapSheet: Sendable, Hashable, Identifiable {
-    case resortPicker, themePicker, iconPicker, skiPicker, mapLookPicker, meetPlacePicker, goToPicker, badgePicker
+    case resortPicker, themePicker, skiPicker, mapLookPicker, meetPlacePicker, goToPicker, badgePicker
 
     var id: Self { self }
 }

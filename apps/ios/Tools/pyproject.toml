@@ -1,6 +1,6 @@
-# The app's asset tools: the icon maker and the topsheet fetcher.
+# The app's asset tools: the topsheet fetcher and the demo image tools.
 # Run from this folder with the environment outside iCloud Drive:
-#   UV_PROJECT_ENVIRONMENT=~/Library/Caches/PowderMeet/tools-venv uv run make_app_icons.py
+#   UV_PROJECT_ENVIRONMENT=~/Library/Caches/PowderMeet/tools-venv uv run fetch_topsheets.py
 [project]
 name = "powdermeet-asset-tools"
 version = "0"

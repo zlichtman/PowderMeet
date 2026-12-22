@@ -151,10 +151,10 @@ back button (`ProfilePage`, the stack in `AppModel.panelPath`):
   - ACCOUNT: the email, or "Apple ID, hidden email"; RESET PASSWORD (email accounts:
     the link goes to the account's address); SIGN OUT; DELETE ACCOUNT with a
     confirmation that says what is deleted (App Store requirement). After a delete the
-    theme, icon and units go back to the defaults.
+    theme and units go back to the defaults.
   - APPEARANCE: theme, map style (Satellite, Whiteout, Blueprint, PowderMeet, and what the
     runs' colours say: difficulty, steepness, facing, my runs;
-    `13-APP-MAP.md` section 3), app icon, units (device, metric or
+    `13-APP-MAP.md` section 3), units (device, metric or
     imperial; skis stay in cm and mm). There is no skin choice: a
     catalog ski shows its own topsheet, custom gear the PowderMeet ski; "match theme"
     sits beside the preview in the ski picker.
@@ -230,11 +230,10 @@ gradient washes; bars, chips and cards use the system glass material.
 
 ## Themes
 
-The in-app theme and the Home Screen icon are separate choices: Profile → Settings →
-Appearance has Theme, Map, Icon and Units as four tiles, each opening a floating
-list (`FloatingPickers`, `13-APP-MAP.md` section 3a). The App Icon list has
-12 icons, grouped: PowderMeet; Powder, Carbon and Whiteout; Retro Flame and Retro Ice; then the Auroras: Night, Dawn, Ember, Glow (painted by `apps/ios/Tools/make_app_icons.py` from the mark), Ice and Rose;
-`AppIcon` in `Theme/AppIcon.swift`; the list stays open after a pick, like Theme). The Theme list is a search
+The app has one Home Screen icon, the PowderMeet mark in its dark art, in light and
+dark mode alike (owner, 22 Dec); there is no icon choice. Profile → Settings →
+Appearance has Theme, Map and Units as three tiles; Theme and Map open a floating
+list (`FloatingPickers`, `13-APP-MAP.md` section 3a) and Units a page. The Theme list is a search
 field and one flat list of rows, each a swatch (`ThemeSwatch`) and a name: Create your
 own, the user's own themes, PowderMeet (Classic), then every other palette
 alphabetically. There are no family tabs and no preview cards: a theme applies when

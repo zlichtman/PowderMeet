@@ -381,15 +381,15 @@ Each tile continues in the same floating space (section 3a):
   its title on top and Cancel and Use photo at its foot inside the safe area; the
   display name in a field, saved with a tick; and Font, the name's lettering on the
   profile: Standard, Bubbly, Serif or Mono, kept on this phone; then Email or Apple
-  ID), **Appearance** (Theme, Map, Icon and Units as four tiles, each one word, two
-  by two; Map opens a
+  ID), **Appearance** (Theme, Map and Units as three tiles, each one word, two
+  to a row; Map opens a
   floating list in two parts, each row a symbol in its own colour on a small tile
   and a name, no description (owner, 22 Nov). **Map**, how the ground is drawn:
   Satellite, the default; Whiteout, white shaded relief; Blueprint, navy with cyan
   contours; PowderMeet (named Holographic before 22 Nov; `MapLook.holographic`), black
   with relief and contours in PowderMeet red whatever the theme. Their marks: a
   green globe, a pale snowflake, a blue pencil and ruler, and for PowderMeet the
-  app's own icon with the wordmark as its name. PowderMeet's own entry is first in every list (themes, map styles, icons) whatever is chosen and however the list is sorted; Satellite stays the default map. **Lines** (the group's label; the foot of the list shows the map style and, after a divider, the line colouring, both as names alone), what
+  app's own icon with the wordmark as its name. PowderMeet's own entry is first in every list (themes, map styles) whatever is chosen and however the list is sorted; Satellite stays the default map. **Lines** (the group's label; the foot of the list shows the map style and, after a divider, the line colouring, both as names alone), what
   the colour of each run's line says (`RunOverlay`): Difficulty, the default;
   Steepness, the steepest pitch on the run in eight steps from under 15° to 45° and
   over; Facing, the way the run faces in eighths of the compass; Run Completion (a checklist mark; named My runs before 23 Nov), how often
@@ -463,8 +463,8 @@ Each tile continues in the same floating space (section 3a):
   (`FloatingSortButton`): a menu of orders with the current one ticked, remembered
   between openings. Resorts: Country (the sections above), Nearest, Name, Pass.
   Meeting places and Go to: Kind (their groups), Name, Nearest. Nearest without a
-  known position is Name. Badges: Kind, Earned, Level, Name. Logs (the page, beside its search bar): Newest, Oldest, Resort, Most Runs, Most Vertical. Themes: Name, Colour (the accent round the colour wheel), Shade (darkest background first). Skis: Brand, Type, Name, Width (narrowest underfoot first). Icons: Family, Name (the PowderMeet icon is named by the wordmark, in its row and at the foot, as the PowderMeet theme and map style are). Every list with a search bar has a sort button beside it; map styles have neither, the list being short enough to see whole.
-  A tap on the map, × or a pull down closes it. The resort, theme, ski, app-icon and meeting-place pickers all
+  known position is Name. Badges: Kind, Earned, Level, Name. Logs (the page, beside its search bar): Newest, Oldest, Resort, Most Runs, Most Vertical. Themes: Name, Colour (the accent round the colour wheel), Shade (darkest background first). Skis: Brand, Type, Name, Width (narrowest underfoot first). Every list with a search bar has a sort button beside it; map styles have neither, the list being short enough to see whole.
+  A tap on the map, × or a pull down closes it. The resort, theme, ski and meeting-place pickers all
   float, in one structure: the same rows, the same search bar, the same foot. Opened from a panel page (Appearance, Gear), the panel waits
   under it and shows again on that page when the picker closes. The theme list is
   flat: themes the user made in an earlier version, PowderMeet (the default theme; a saved

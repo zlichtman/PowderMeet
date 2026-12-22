@@ -152,10 +152,6 @@ targets:
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
         TARGETED_DEVICE_FAMILY: "1"
         MARKETING_VERSION: "3.0.0"
-        CURRENT_PROJECT_VERSION: "2026112401"
+        CURRENT_PROJECT_VERSION: "2026122201"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        # The alternate icons, as `Theme/AppIcon.swift` lists them and
-        # `Tools/make_app_icons.py` keeps them.
-        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: NO
-        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIcon-Powder AppIcon-Carbon AppIcon-Whiteout AppIcon-Retro AppIcon-RetroIce AppIcon-Alpenglow AppIcon-Aurora AppIcon-AuroraDawn AppIcon-AuroraEmber AppIcon-AuroraIce AppIcon-AuroraRose

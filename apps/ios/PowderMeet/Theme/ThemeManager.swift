@@ -2,8 +2,7 @@
 //  ThemeManager.swift
 //  PowderMeet
 //
-//  Holds the selected in-app theme and, separately, the Home Screen
-//  icon. `HUDTheme` reads `theme`, so every view that reads a HUD colour
+//  Holds the selected in-app theme. `HUDTheme` reads `theme`, so every view that reads a HUD colour
 //  in its body re-renders on a theme change through Observation.
 //
 
@@ -49,13 +48,12 @@ final class ThemeManager {
         selectCustom(custom)
     }
 
-    /// Back to Classic, the PowderMeet icon and the device's units. Called on
+    /// Back to Classic and the device's units. Called on
     /// account deletion, so the next account on this device starts clean.
     func resetToDefault() {
         select(.classic)
         customThemes = []
         persistCustomThemes()
-        selectIcon(.original)
         selectUnits(.device)
         selectMapLook(.satellite)
         setSkiGlow(on: true)
@@ -112,30 +110,6 @@ final class ThemeManager {
         MapAppearance(look: mapLook, accent: theme.mapAccent, overlay: runOverlay)
     }
 
-
-    // MARK: - Icon
-
-    private(set) var selectedIcon: AppIcon = .original
-    private(set) var isChangingIcon = false
-    var iconError: String?
-
-    func selectIcon(_ icon: AppIcon) {
-        guard !isChangingIcon else { return }
-        let app = UIApplication.shared
-        guard app.supportsAlternateIcons else {
-            iconError = "This device doesn't support alternate app icons."
-            return
-        }
-        if app.alternateIconName == icon.alternateIconName { return }
-        isChangingIcon = true
-        app.setAlternateIconName(icon.alternateIconName) { error in
-            Task { @MainActor in
-                self.isChangingIcon = false
-                self.iconError = error?.localizedDescription
-                if error == nil { self.selectedIcon = icon }
-            }
-        }
-    }
 
     // MARK: - Ski glow
 
@@ -200,10 +174,6 @@ final class ThemeManager {
 
     private init() {
         let defaults = UserDefaults.standard
-        selectedIcon = AppIcon.allCases.first {
-            $0.alternateIconName == UIApplication.shared.alternateIconName
-        } ?? .original
-
         let decoder = JSONDecoder()
         if let data = defaults.data(forKey: Key.customThemes) {
             do {
@@ -278,7 +248,7 @@ final class ThemeManager {
         do {
             UserDefaults.standard.set(try JSONEncoder().encode(customThemes), forKey: Key.customThemes)
         } catch {
-            iconError = "Your custom theme couldn't be saved."
+            // The theme still applies; it just won't be remembered.
         }
     }
 }

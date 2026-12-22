@@ -15,7 +15,6 @@ struct FloatingPickerHost: View {
         switch picker {
         case .resortPicker: ResortPickerSheet { model.closeFloating() }
         case .themePicker: ThemeFloatingPicker { model.closeFloating() }
-        case .iconPicker: IconFloatingPicker { model.closeFloating() }
         case .skiPicker: SkiFloatingPicker { model.closeFloating() }
         case .mapLookPicker: MapLookFloatingPicker { model.closeFloating() }
         case .goToPicker: GoToFloatingPicker { model.closeFloating() }
@@ -291,8 +290,8 @@ extension RunOverlay {
 struct MapStyleIcon: View {
     let systemImage: String
     let tint: Color
-    /// The PowderMeet look carries the app's own icon, the same picture the
-    /// icon list shows for PowderMeet, not a drawn stand-in.
+    /// The PowderMeet look carries the app's own icon, not a drawn
+    /// stand-in.
     var isAppIcon = false
 
     init(systemImage: String, tint: Color) {
@@ -308,8 +307,13 @@ struct MapStyleIcon: View {
 
     var body: some View {
         if isAppIcon {
-            IconThumb(icon: .original)
+            Image("IconThumb-Original")
+                .resizable()
+                .interpolation(.high)
+                .frame(width: 36, height: 36)
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                 .frame(width: 40, height: 36)
+                .accessibilityHidden(true)
         } else {
             Image(systemName: systemImage)
                 .font(.body.weight(.semibold))
@@ -398,88 +402,6 @@ private struct RunOverlayRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(overlay.title)
         .accessibilityAddTraits(selected ? .isSelected : [])
-    }
-}
-
-// MARK: App icon
-
-/// The Home Screen icon, as rows: the icon, its name. Like the theme list it
-/// stays up after a pick, so icons can be tried one after
-/// another; the system's "icon changed" alert shows over it.
-struct IconFloatingPicker: View {
-    let onClose: () -> Void
-    @State private var manager = ThemeManager.shared
-    @State private var query = ""
-    /// The order picked last time: the icons' own families, or by name.
-    @AppStorage("powdermeet.icons.sort") private var byName = false
-
-    private var icons: [AppIcon] {
-        let matching = AppIcon.allCases.filter { query.isEmpty || $0.title.localizedStandardContains(query) }
-        guard byName else { return matching }
-        // PowderMeet's own stays first, as in every list.
-        return matching.sorted {
-            if ($0 == .original) != ($1 == .original) { return $0 == .original }
-            return $0.title.localizedStandardCompare($1.title) == .orderedAscending
-        }
-    }
-
-    var body: some View {
-        FloatingPicker(
-            title: manager.selectedIcon.title, subtitle: "App icon",
-            // The PowderMeet icon is named by the wordmark, as the theme is.
-            titleImage: manager.selectedIcon == .original ? "PowderMeetWordmark" : nil,
-            leading: AnyView(IconThumb(icon: manager.selectedIcon)),
-            query: $query, prompt: "Search icons",
-            sort: AnyView(FloatingSortButton(
-                selection: $byName,
-                options: [(false, "Family", "square.grid.2x2"), (true, "Name", "textformat")])),
-            onClose: close
-        ) {
-            ForEach(icons) { icon in
-                // No `.disabled` while a change is under way: `selectIcon`
-                // ignores a second pick itself, and a disabled row must not
-                // pass a tap through to the dimmed map, which closes the list.
-                Button { manager.selectIcon(icon) } label: {
-                    FloatingRow(
-                        title: icon.title, selected: manager.selectedIcon == icon,
-                        titleImage: icon == .original ? "PowderMeetWordmark" : nil
-                    ) {
-                        IconThumb(icon: icon)
-                    }
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .sensoryFeedback(.selection, trigger: manager.selectedIcon)
-        .alert("Couldn't change icon", isPresented: Binding(
-            get: { manager.iconError != nil }, set: { if !$0 { manager.iconError = nil } }
-        )) { Button("OK") { manager.iconError = nil } } message: { Text(manager.iconError ?? "") }
-    }
-
-    /// While iOS changes the icon its alert takes the screen; nothing that
-    /// happens under it (a tap reaching the map, the list's scroll settling)
-    /// closes the list.
-    private func close() {
-        guard !manager.isChangingIcon else { return }
-        onClose()
-    }
-}
-
-/// An app icon drawn as the Home Screen shows it, 36 pt (`AppIcon.image`).
-private struct IconThumb: View {
-    let icon: AppIcon
-
-    var body: some View {
-        Group {
-            if let image = icon.image {
-                Image(uiImage: image).resizable().interpolation(.high).aspectRatio(1, contentMode: .fit)
-            } else {
-                Image(systemName: "mountain.2.fill").resizable().aspectRatio(1, contentMode: .fit)
-            }
-        }
-        .frame(width: 36, height: 36)
-        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-        .accessibilityHidden(true)
     }
 }
 
